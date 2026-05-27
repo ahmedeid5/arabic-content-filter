@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        :root {
+            --bg-main: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e4e6eb;
+            --text-sub: #999;
+            --accent: #1877F2; /* Facebook Blue */
+            --accent-soft: rgba(24, 119, 242, 0.1);
+            --danger: #ff5252;
+            --border: #333;
+            --green: #2ecc71;
+        }
+        body { width: 350px; background: var(--bg-main); color: var(--text-main); font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 15px; }
+        .header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 15px; }
+        .header h2 { margin: 0; font-size: 18px; color: var(--accent); font-weight: 800; }
+        .version { font-size: 10px; color: #555; }
+        .section-title { font-size: 10px; text-transform: uppercase; color: #666; margin: 15px 0 8px 0; letter-spacing: 1.2px; font-weight: 700; }
+        
+        /* Marketing/Status Cards */
+        .status-card { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px; padding: 12px; margin-bottom: 15px; }
+        .status-item { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-bottom: 8px; color: var(--text-main); }
+        .status-item:last-child { margin-bottom: 0; }
+        .status-icon { color: var(--green); font-weight: bold; }
+        .status-note { font-size: 10px; color: var(--text-sub); margin-top: 5px; border-top: 1px solid rgba(24, 119, 242, 0.2); padding-top: 5px; }
+
+        .option { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: var(--bg-card); margin-bottom: 8px; transition: 0.2s; border: 1px solid transparent; }
+        .option:hover { border-color: var(--border); }
+        .option-info { display: flex; align-items: center; gap: 12px; }
+        .option-icon { font-size: 18px; }
+        .option-label { display: flex; flex-direction: column; }
+        .label-main { font-size: 13px; font-weight: 600; }
+        .label-sub { font-size: 10px; color: var(--text-sub); }
+        
+        select.rg-select { background: #2a2a2a; color: #fff; border: 1px solid var(--border); padding: 5px 8px; border-radius: 6px; font-size: 11px; outline: none; cursor: pointer; }
+        
+        .switch { position: relative; display: inline-block; width: 34px; height: 20px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #444; transition: .3s; border-radius: 20px; }
+        .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--green); }
+        input:checked + .slider:before { transform: translateX(14px); }
+
+        .btn-tool { position: relative; background: #252525; border: 1px solid var(--border); color: #ccc; padding: 12px; border-radius: 10px; font-size: 12px; text-align: center; cursor: pointer; transition: 0.2s; }
+        .btn-tool:hover { background: #303030; color: #fff; border-color: var(--accent); }
+        .btn-tool input[type="file"] { position: absolute; top: 0; left: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+        
+        .file-list { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+        .file-item { display: flex; align-items: center; justify-content: space-between; background: var(--accent-soft); padding: 6px 10px; border-radius: 6px; font-size: 11px; }
+        .file-name { color: var(--accent); font-weight: 500; }
+        .file-download { color: var(--green); cursor: pointer; font-weight: 900; padding: 0 5px; }
+        .file-remove { color: var(--danger); cursor: pointer; font-weight: 900; padding: 0 5px; }
+        
+        #globalStatus { display: none; margin-top: 10px; padding: 8px; border-radius: 6px; font-size: 11px; text-align: center; font-weight: 600; }
+        .status-success { background: #1b5e20; color: #fff; }
+        #wordsSummary { font-size: 10px; color: #555; text-align: center; margin-top: 8px; }
+        
+        #strict-option-container { display: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>FB-Refiner</h2>
+        <button id="btn-help" style="background:none; border:1px solid var(--accent); color:var(--accent); border-radius:50%; width:22px; height:22px; font-weight:bold; cursor:pointer; font-size:12px;">?</button>
+    </div>
+
+    <!-- Section 1: Active Protection (Marketing/Status) -->
+    <div class="section-title">🛡️ Active Protection</div>
+    <div class="status-card">
+        <div class="status-item">
+            <span class="status-icon">✓</span>
+            <span><b>Clean Feed Engine:</b> Ad-blocking active</span>
+        </div>
+        <div class="status-item">
+            <span class="status-icon">✓</span>
+            <span><b>Toxic Shield:</b> Swear protection active</span>
+        </div>
+        <div class="status-note">
+            💡 Control these features directly inside Facebook via the <b>floating FB button</b>.
+        </div>
+    </div>
+
+    <!-- Section 2: Display Settings -->
+    <div class="section-title">📺 Display Settings</div>
+    <div class="option">
+        <div class="option-info">
+            <div class="option-icon">📊</div>
+            <div class="option-label">
+                <span class="label-main">Show Summary Bar</span>
+                <span class="label-sub">Visible hidden posts toggle</span>
+            </div>
+        </div>
+        <label class="switch"><input type="checkbox" id="opt-show-summary"><span class="slider"></span></label>
+    </div>
+
+    <!-- Section 3: Brain & Databases (Combined) -->
+    <div class="section-title">🧠 Detection Brain & Word Database</div>
+    <div style="font-size: 10px; color: var(--text-sub); margin-bottom: 10px; padding: 0 5px;">
+        Configures the core intelligence for <b>Toxic content & Swear detection</b>.
+    </div>
+    <div class="option">
+        <div class="option-info">
+            <div class="option-icon">⚙️</div>
+            <div class="option-label">
+                <span class="label-main">Engine Mode</span>
+                <span class="label-sub">Language strategy</span>
+            </div>
+        </div>
+        <select id="opt-engine" class="rg-select">
+            <option value="ar">Arabic Only</option>
+            <option value="multi">Multi-Language</option>
+            <option value="auto">Auto Detect</option>
+        </select>
+    </div>
+    
+    <div class="option" id="strict-option-container">
+        <div class="option-info">
+            <div class="option-icon">🔬</div>
+            <div class="option-label">
+                <span class="label-main">Arabic Strictness</span>
+                <span class="label-sub">Morphological level</span>
+            </div>
+        </div>
+        <select id="opt-strict" class="rg-select">
+            <option value="off">Off (Fast)</option>
+            <option value="strict">Standard Strict</option>
+        </select>
+    </div>
+
+    <div class="btn-tool">
+        📁 Import Dictionary (.txt)
+        <input type="file" id="dict-upload" accept=".txt">
+    </div>
+    <div style="font-size: 9px; color: var(--text-sub); margin: 5px 0; text-align: center;">
+        💡 Download lists with ⬇️ to backup or share word collections
+    </div>
+    <div id="fileList" class="file-list"></div>
+    <div id="globalStatus"></div>
+    <div id="wordsSummary">Loading patterns...</div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

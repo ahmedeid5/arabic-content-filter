@@ -1,0 +1,7 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- مصفاة على شكل V عريض جداً لزيادة الوضوح -->
+  <path d="M20 60H492L330 450H182L20 60Z" fill="#1877F2" stroke="#0D47A1" stroke-width="15" stroke-linejoin="round"/>
+  
+  <!-- حرف f أبيض عملاق وبارز جداً في المنتصف -->
+  <text x="256" y="260" fill="white" font-family="Arial Black, sans-serif" font-size="320" font-weight="900" text-anchor="middle" dominant-baseline="middle">f</text>
+</svg>
